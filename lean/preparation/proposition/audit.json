@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index zero is excluded even though the normalized constant coefficient is odd. Fibbinary zero yields index one.",
+      "clause": "scope",
+      "conclusion": "Existence is a separate conjunct. Oddness is equivalent to twice a fibbinary number plus one at exactly the positive indices.",
+      "definitions": "The reciprocal is taken before coefficientwise absolute values, followed by squaring. Fibbinary membership excludes adjacent binary ones.",
+      "dependencies": "Formal power series and integer coefficients come from Mathlib. The cited construction is not assumed as a premise.",
+      "hypotheses": "The generating equation and constant term govern every candidate series. The index bound governs the whole parity equivalence.",
+      "nonvacuity": "The constant one is a unit. Each next coefficient is determined by earlier ones, and the existence conjunct requires a genuine solution.",
+      "quantifiers": "Normalize an integral power series and assert existence, then quantify over every such series and each positive natural index.",
+      "scope_and_credit": "Hanna conjectured the positive index criterion at A380708. The cited Trureturing work supplies the normalized solution and parity theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "644da2726e71737e634d4b46a58e80f5dbb2b10baa6a45ff01b583e4035219e3",
+  "repository": "lean4human/L4H-20261221-192110-BC1C-HannaA380708FibbinaryParity",
+  "reviewer_operation": "site-review-Rkhf-DUfAGHZs3eS0YmGF7n3ySS_rjWAA0YZVP5p3rg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Hanna conjectured the positive index criterion at A380708. The cited Trureturing work supplies the normalized solution and parity theorem. Normalize an integral power series and assert existence, then quantify over every such series and each positive natural index. Existence is a separate conjunct. Oddness is equivalent to twice a fibbinary number plus one at exactly the positive indices. The index zero is excluded even though the normalized constant coefficient is odd. Fibbinary zero yields index one.",
+  "source_digest": "0fd1fbf6ffcfb606e364cfa4430de5f973784f21607563aff92b840a92d4d125",
+  "target_id": "proposition"
+}

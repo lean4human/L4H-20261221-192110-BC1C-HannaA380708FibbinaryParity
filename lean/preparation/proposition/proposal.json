@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The generating equation of OEIS A380708 is\n$$\nA(x)=1+x\\bigl(\\operatorname{Abs}(A(x)^{-1})\\bigr)^2.\n$$\n\nShow that this equation has a solution with $A(0)=1$ and that, for every such solution and every positive integer $n$, the coefficient $a(n)$ is odd if and only if $n=2f+1$ for some fibbinary integer $f$.",
+      "id": "scope",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℤ, HannaA380708.IsGeneratingSeries A) ∧\n    ∀ A : PowerSeries ℤ, HannaA380708.IsGeneratingSeries A →\n      ∀ n : ℕ, 0 < n →\n        (Odd (coeff n A) ↔ ∃ f : ℕ, HannaA380708.Fibbinary f ∧ n = 2 * f + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-aa9bbe62505788b2137570043ace51982473c54e",
+  "reading": {
+    "en": {
+      "contribution": "Include existence and both directions of the parity test at positive indices.",
+      "credit": "Paul D. Hanna posed the conjecture. Trureturing supplied a proof.",
+      "motivation": "The conjecture determines the parity of every positive-degree coefficient from the binary expansion of its index.",
+      "statement": "The generating equation of OEIS A380708 is\n$$\nA(x)=1+x\\bigl(\\operatorname{Abs}(A(x)^{-1})\\bigr)^2.\n$$\n\nShow that this equation has a solution with $A(0)=1$ and that, for every such solution and every positive integer $n$, the coefficient $a(n)$ is odd if and only if $n=2f+1$ for some fibbinary integer $f$.",
+      "title": "Hanna’s fibbinary parity conjecture for OEIS A380708"
+    },
+    "zh": {
+      "contribution": "包含解的存在性与正下标奇偶性判据的两个方向。",
+      "credit": "Paul D. Hanna 提出猜想，Trureturing 给出证明。",
+      "motivation": "该猜想用下标的二进制展开刻画了每个正次数项系数的奇偶性。",
+      "statement": "OEIS A380708 的生成方程为\n$$\nA(x)=1+x\\bigl(\\operatorname{Abs}(A(x)^{-1})\\bigr)^2.\n$$\n\n证明该方程有满足 $A(0)=1$ 的解，并且对每个这样的解和每个正整数 $n$，系数 $a(n)$ 为奇数当且仅当存在斐波那契二进制数 $f$ 使 $n=2f+1$。",
+      "title": "Hanna 关于 OEIS A380708 奇系数下标的斐波那契二进制数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261221-192110-BC1C-HannaA380708FibbinaryParity",
+  "review_scope": {
+    "boundary_cases": "The index zero is excluded even though the normalized constant coefficient is odd. Fibbinary zero yields index one.",
+    "correspondence": {
+      "conclusion": "Existence is a separate conjunct. Oddness is equivalent to twice a fibbinary number plus one at exactly the positive indices.",
+      "correspondence": "Normalize an integral power series and assert existence, then quantify over every such series and each positive natural index. The generating equation and constant term govern every candidate series. The index bound governs the whole parity equivalence.",
+      "definitions": "The reciprocal is taken before coefficientwise absolute values, followed by squaring. Fibbinary membership excludes adjacent binary ones.",
+      "hypotheses": "The generating equation and constant term govern every candidate series. The index bound governs the whole parity equivalence.",
+      "reviewer": "site-review-Rkhf-DUfAGHZs3eS0YmGF7n3ySS_rjWAA0YZVP5p3rg",
+      "scope": "Hanna conjectured the positive index criterion at A380708. The cited Trureturing work supplies the normalized solution and parity theorem.",
+      "source_statement": "The generating equation of OEIS A380708 is\n$$\nA(x)=1+x\\bigl(\\operatorname{Abs}(A(x)^{-1})\\bigr)^2.\n$$\n\nShow that this equation has a solution with $A(0)=1$ and that, for every such solution and every positive integer $n$, the coefficient $a(n)$ is odd if and only if $n=2f+1$ for some fibbinary integer $f$."
+    },
+    "dependencies": "Formal power series and integer coefficients come from Mathlib. The cited construction is not assumed as a premise.",
+    "domains": "Normalize an integral power series and assert existence, then quantify over every such series and each positive natural index.",
+    "nonvacuity": "The constant one is a unit. Each next coefficient is determined by earlier ones, and the existence conjunct requires a genuine solution.",
+    "preparer": "site-publication-aa9bbe62505788b2137570043ace51982473c54e",
+    "reviewer": "site-review-Rkhf-DUfAGHZs3eS0YmGF7n3ySS_rjWAA0YZVP5p3rg",
+    "source_sha256": "0fd1fbf6ffcfb606e364cfa4430de5f973784f21607563aff92b840a92d4d125",
+    "target_digest": "243360d3f8fd637429ed3e7920085f06871af2d173f939098117e3b59420e60c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A380708, first conjecture in COMMENTS about odd coefficients at positive indices. NAME and FORMULA (1) give the generating equation. EXAMPLE, RELATED SERIES fixes the order of operations. See OFFSET and AUTHOR for index and attribution.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited for OEIS A380708. At the cited fixed revision, Trureturing constructs the normalized integer series, identifies every normalized solution with it, and proves both directions of the fibbinary parity criterion for every positive index.",
+    "revision": "aa9bbe62505788b2137570043ace51982473c54e",
+    "sha256": "0fd1fbf6ffcfb606e364cfa4430de5f973784f21607563aff92b840a92d4d125"
+  },
+  "source_digest": "0fd1fbf6ffcfb606e364cfa4430de5f973784f21607563aff92b840a92d4d125",
+  "sources": {
+    "README.md": {
+      "sha256": "0fd1fbf6ffcfb606e364cfa4430de5f973784f21607563aff92b840a92d4d125"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\n/-- Absolute value applied to each coefficient of an integer power series. -/\nnoncomputable def HannaA380708.absSeries (A : PowerSeries ℤ) : PowerSeries ℤ :=\n  mk (fun n => |coeff n A|)\n\n/-- The normalized generating equation of OEIS A380708. -/\ndef HannaA380708.IsGeneratingSeries (A : PowerSeries ℤ) : Prop :=\n  constantCoeff A = 1 ∧ A = 1 + X * (HannaA380708.absSeries (invOfUnit A 1)) ^ 2\n\n/-- A nonnegative integer whose binary expansion has no adjacent ones. -/\ndef HannaA380708.Fibbinary (f : ℕ) : Prop :=\n  f &&& (f >>> 1) = 0\n\n/-- Hanna's conjecture on the odd coefficients of OEIS A380708. -/\ndef wishpool_target_prop : Prop :=\n  (∃ A : PowerSeries ℤ, HannaA380708.IsGeneratingSeries A) ∧\n    ∀ A : PowerSeries ℤ, HannaA380708.IsGeneratingSeries A →\n      ∀ n : ℕ, 0 < n →\n        (Odd (coeff n A) ↔ ∃ f : ℕ, HannaA380708.Fibbinary f ∧ n = 2 * f + 1)\n",
+    "state": "preparing",
+    "target_digest": "243360d3f8fd637429ed3e7920085f06871af2d173f939098117e3b59420e60c"
+  },
+  "target_id": "proposition"
+}
