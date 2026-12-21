@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "243360d3f8fd637429ed3e7920085f06871af2d173f939098117e3b59420e60c",
-      "source": {
-        "revision": "aa9bbe62505788b2137570043ace51982473c54e",
-        "path": "README.md",
-        "sha256": "0fd1fbf6ffcfb606e364cfa4430de5f973784f21607563aff92b840a92d4d125",
-        "authors": [
-          "Paul D. Hanna"
-        ],
-        "locator": "A380708, first conjecture in COMMENTS about odd coefficients at positive indices. NAME and FORMULA (1) give the generating equation. EXAMPLE, RELATED SERIES fixes the order of operations. See OFFSET and AUTHOR for index and attribution.",
-        "prior_credit": "Paul D. Hanna is credited for OEIS A380708. At the cited fixed revision, Trureturing constructs the normalized integer series, identifies every normalized solution with it, and proves both directions of the fibbinary parity criterion for every positive index."
-      },
       "reading": {
         "en": {
           "statement": "The generating equation of OEIS A380708 is\n$$\nA(x)=1+x\\bigl(\\operatorname{Abs}(A(x)^{-1})\\bigr)^2.\n$$\n\nShow that this equation has a solution with $A(0)=1$ and that, for every such solution and every positive integer $n$, the coefficient $a(n)$ is odd if and only if $n=2f+1$ for some fibbinary integer $f$.",
@@ -35,7 +23,43 @@
           "title": "Hanna 关于 OEIS A380708 奇系数下标的斐波那契二进制数猜想",
           "value": "该猜想用下标的二进制展开刻画了每个正次数项系数的奇偶性。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The index zero is excluded even though the normalized constant coefficient is odd. Fibbinary zero yields index one.",
+        "correspondence": {
+          "conclusion": "Existence is a separate conjunct. Oddness is equivalent to twice a fibbinary number plus one at exactly the positive indices.",
+          "correspondence": "Normalize an integral power series and assert existence, then quantify over every such series and each positive natural index. The generating equation and constant term govern every candidate series. The index bound governs the whole parity equivalence.",
+          "definitions": "The reciprocal is taken before coefficientwise absolute values, followed by squaring. Fibbinary membership excludes adjacent binary ones.",
+          "hypotheses": "The generating equation and constant term govern every candidate series. The index bound governs the whole parity equivalence.",
+          "reviewer": "site-review-Rkhf-DUfAGHZs3eS0YmGF7n3ySS_rjWAA0YZVP5p3rg",
+          "scope": "Hanna conjectured the positive index criterion at A380708. The cited Trureturing work supplies the normalized solution and parity theorem.",
+          "source_statement": "The generating equation of OEIS A380708 is\n$$\nA(x)=1+x\\bigl(\\operatorname{Abs}(A(x)^{-1})\\bigr)^2.\n$$\n\nShow that this equation has a solution with $A(0)=1$ and that, for every such solution and every positive integer $n$, the coefficient $a(n)$ is odd if and only if $n=2f+1$ for some fibbinary integer $f$."
+        },
+        "dependencies": "Formal power series and integer coefficients come from Mathlib. The cited construction is not assumed as a premise.",
+        "domains": "Normalize an integral power series and assert existence, then quantify over every such series and each positive natural index.",
+        "evidence": {
+          "audit_sha256": "32ad1ce621ff7c320e96face19d82a1ba4b787ae8257409cba0f903654ff4ab1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "644da2726e71737e634d4b46a58e80f5dbb2b10baa6a45ff01b583e4035219e3"
+        },
+        "nonvacuity": "The constant one is a unit. Each next coefficient is determined by earlier ones, and the existence conjunct requires a genuine solution.",
+        "preparer": "site-publication-aa9bbe62505788b2137570043ace51982473c54e",
+        "reviewer": "site-review-Rkhf-DUfAGHZs3eS0YmGF7n3ySS_rjWAA0YZVP5p3rg",
+        "source_sha256": "0fd1fbf6ffcfb606e364cfa4430de5f973784f21607563aff92b840a92d4d125",
+        "target_digest": "243360d3f8fd637429ed3e7920085f06871af2d173f939098117e3b59420e60c"
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A380708, first conjecture in COMMENTS about odd coefficients at positive indices. NAME and FORMULA (1) give the generating equation. EXAMPLE, RELATED SERIES fixes the order of operations. See OFFSET and AUTHOR for index and attribution.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is credited for OEIS A380708. At the cited fixed revision, Trureturing constructs the normalized integer series, identifies every normalized solution with it, and proves both directions of the fibbinary parity criterion for every positive index.",
+        "revision": "aa9bbe62505788b2137570043ace51982473c54e",
+        "sha256": "0fd1fbf6ffcfb606e364cfa4430de5f973784f21607563aff92b840a92d4d125"
+      },
+      "state": "ready",
+      "target_digest": "243360d3f8fd637429ed3e7920085f06871af2d173f939098117e3b59420e60c"
     }
   }
 }
